@@ -1,0 +1,159 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>FreeAuth</title>
+    <link rel="stylesheet" href="style.css" />
+    <link
+        href="https://fonts.googleapis.com/css2?family=Space+Mono:wght@400;700&family=DM+Sans:wght@300;400;500;600&display=swap"
+        rel="stylesheet" />
+</head>
+
+<body>
+    <div id="auth-section">
+
+        <!-- Top Nav -->
+        <header class="auth-header">
+            <div class="logo">FreeAuth</div>
+            <div class="tab-switcher">
+                <button id="tab-login" class="tab active" onclick="showTab('login')">Login</button>
+                <button id="tab-register" class="tab" onclick="showTab('register')">Register</button>
+            </div>
+        </header>
+
+        <main class="auth-main">
+
+            <div id="login-view" class="card">
+                <div class="card-eyebrow">Welcome back</div>
+                <h1 class="card-title">Sign in</h1>
+
+                <div id="login-alert" class="alert hidden"></div>
+
+                <div class="field">
+                    <label for="login-username">Username</label>
+                    <input id="login-username" type="text" placeholder="doejohn" autocomplete="username" />
+                </div>
+                <div class="field">
+                    <label for="login-password">Password</label>
+                    <div class="pw-wrap">
+                        <input id="login-password" type="password" placeholder="••••••••"
+                            autocomplete="current-password" />
+                        <button class="eye-btn" onclick="togglePw('login-password', this)">show</button>
+                    </div>
+                </div>
+
+                <button class="btn-primary" id="login-btn" onclick="login()">
+                    <span class="btn-label">Sign in</span>
+                    <span class="spinner hidden"></span>
+                </button>
+
+                <p class="switch-hint">No account? <a onclick="showTab('register')">Register</a></p>
+            </div>
+
+            <div id="register-view" class="card hidden">
+                <div class="card-eyebrow">Get started</div>
+                <h1 class="card-title">Create account</h1>
+
+                <div id="register-alert" class="alert hidden"></div>
+
+                <div class="field">
+                    <label for="reg-username">Username</label>
+                    <input id="reg-username" type="text" placeholder="doejohn" autocomplete="username" />
+                </div>
+                <div class="field">
+                    <label for="reg-email">Email</label>
+                    <input id="reg-email" type="email" placeholder="you@example.com" autocomplete="email" />
+                </div>
+                <div class="field">
+                    <label for="reg-password">Password</label>
+                    <div class="pw-wrap">
+                        <input id="reg-password" type="password" placeholder="min 8 chars"
+                            autocomplete="new-password" />
+                        <button class="eye-btn" onclick="togglePw('reg-password', this)">show</button>
+                    </div>
+                </div>
+                <div class="field">
+                    <label for="reg-role">Role</label>
+                    <select id="reg-role">
+                        <option value="USER">User</option>
+                        <option value="ADMIN">Admin</option>
+                    </select>
+                </div>
+
+                <button class="btn-primary" id="register-btn" onclick="register()">
+                    <span class="btn-label">Create account</span>
+                    <span class="spinner hidden"></span>
+                </button>
+
+                <p class="switch-hint">Have an account? <a onclick="showTab('login')">Login</a></p>
+            </div>
+
+        </main>
+
+        <footer class="auth-footer">Powered by <a href="https://freeapi.app" target="_blank">FreeAPI.app</a></footer>
+    </div>
+
+    <div id="dashboard-section" class="hidden">
+
+        <header class="dash-header">
+            <div class="logo">FreeAuth</div>
+            <button class="btn-logout" id="logout-btn" onclick="logout()">
+                <span class="btn-label">Logout</span>
+                <span class="spinner hidden"></span>
+            </button>
+        </header>
+
+        <main class="dash-main">
+
+            <div id="dash-alert" class="alert hidden"></div>
+
+            <div id="profile-skeleton" class="profile-card skeleton-wrap">
+                <div class="sk-avatar"></div>
+                <div class="sk-lines">
+                    <div class="sk-line w60"></div>
+                    <div class="sk-line w40"></div>
+                    <div class="sk-line w80"></div>
+                </div>
+            </div>
+
+            <div id="profile-card" class="profile-card hidden">
+                <div class="avatar" id="user-avatar"></div>
+                <div class="profile-info">
+                    <div class="profile-name" id="user-name">—</div>
+                    <div class="profile-username" id="user-username">@—</div>
+
+                    <div class="meta-grid">
+                        <div class="meta-item">
+                            <span class="meta-label">Email</span>
+                            <span class="meta-value" id="user-email">—</span>
+                        </div>
+                        <div class="meta-item">
+                            <span class="meta-label">Role</span>
+                            <span class="meta-value badge" id="user-role">—</span>
+                        </div>
+                        <div class="meta-item">
+                            <span class="meta-label">Verified</span>
+                            <span class="meta-value" id="user-verified">—</span>
+                        </div>
+                        <div class="meta-item">
+                            <span class="meta-label">Joined</span>
+                            <span class="meta-value" id="user-joined">—</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="json-section">
+                <button class="btn-ghost" onclick="toggleJson()">{ } View raw response</button>
+                <pre id="json-output" class="json-box hidden"></pre>
+            </div>
+
+        </main>
+    </div>
+
+    <script src="app.js"></script>
+</body>
+
+</html>
